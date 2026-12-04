@@ -40,13 +40,17 @@
         <div class="stat lives"><span class="label">Lives</span><div id="hearts" role="img" aria-label="3 lives"></div></div>
       </div>
       <div class="screen" id="screen">
-        <canvas id="game" width="900" height="420" tabindex="0" aria-label="Breakout playfield. Move the paddle with the mouse or arrow keys. Click or press Space to launch or pause."></canvas>
-        <button id="prompt" type="button"><span class="play-icon" aria-hidden="true"></span><span id="prompt-text">Click to launch</span></button>
+        <canvas id="game" width="900" height="420" tabindex="0" aria-label="Breakout playfield. Tap to launch and drag to move the paddle. Use the Pause button to pause. With a mouse or arrow keys, move the paddle and click or press Space to launch or pause."></canvas>
+        <button id="prompt" type="button"><span class="play-icon" aria-hidden="true"></span><span id="prompt-text">Launch ball</span></button>
         <span class="field-id" aria-hidden="true">FIELD_01</span>
       </div>
       <div class="deck">
-        <div class="controls"><span class="mouse-icon" aria-hidden="true"></span><span>Move paddle</span><b></b><kbd>Space</kbd><span>Launch / pause</span></div>
-        <button id="restart" class="restart" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 8a6.3 6.3 0 1 1 .5 6M4 3v5h5"/></svg> Restart</button>
+        <div class="controls desktop-hint"><span class="mouse-icon" aria-hidden="true"></span><span>Move paddle</span><b></b><kbd>Space</kbd><span>Launch / pause</span></div>
+        <div class="controls touch-hint">Tap to launch · Drag to steer</div>
+        <div class="deck-actions">
+          <button id="pause" class="pause" type="button" disabled>Pause</button>
+          <button id="restart" class="restart" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 8a6.3 6.3 0 1 1 .5 6M4 3v5h5"/></svg> Restart</button>
+        </div>
       </div>
     </section>
     <footer><span><i></i> BITCADE ORIGINALS</span><span>CH. 01 <em>/</em> BRICK BREAKER</span></footer>

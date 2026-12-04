@@ -41,7 +41,9 @@ function updateHud() {
 }
 function setState(next, message = "") {
   state = next;
-  const labels = {ready: "Click to launch", paused: "Paused · Resume", won: "Grid cleared! · Play again", lost: "Game over · Try again"};
+  const labels = {ready: "Launch ball", paused: "Paused · Resume", won: "Grid cleared! · Play again", lost: "Game over · Try again"};
+  $("pause").disabled = next !== "playing" && next !== "paused";
+  $("pause").textContent = next === "paused" ? "Resume" : "Pause";
   $("prompt").hidden = next === "playing";
   $("prompt-text").textContent = labels[next] || "";
   $("announcement").textContent = message || labels[next] || "Ball launched.";
@@ -107,14 +109,19 @@ function point(event) {
   const rect = canvas.getBoundingClientRect();
   if (state === "playing" || state === "ready") movePaddle((event.clientX - rect.left) * W / rect.width);
 }
-canvas.addEventListener("pointermove", point);
+canvas.addEventListener("pointermove", event => { if (event.isPrimary) point(event); });
 canvas.addEventListener("pointerdown", event => {
   if (!event.isPrimary || event.button !== 0) return;
   canvas.focus({preventScroll: true}); canvas.setPointerCapture(event.pointerId);
+  if (state === "playing" && event.pointerType === "touch") {
+    point(event);
+    return;
+  }
   if (state === "ready") point(event);
   activate();
 });
 $("prompt").addEventListener("click", () => { activate(); canvas.focus({preventScroll: true}); });
+$("pause").addEventListener("click", () => { activate(); canvas.focus({preventScroll: true}); });
 $("restart").addEventListener("click", () => { reset(); canvas.focus({preventScroll: true}); });
 $("sound").addEventListener("click", () => {
   const Audio = window.AudioContext || window.webkitAudioContext;

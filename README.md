@@ -10,6 +10,8 @@ An arcade-style Breakout game from Bitcade's Arcade Series (001). Built with van
 
 | Control | Action |
 |---------|--------|
+| Touchscreen | Tap the playfield to launch; drag anywhere on it to steer. Lift and touch again to reposition without pausing. |
+| Pause / Resume button | Pause or continue the current ball |
 | Mouse | Move paddle |
 | Space (␣) | Launch / Pause game |
 | Left/Right Arrow | Manual paddle movement |
@@ -18,7 +20,7 @@ An arcade-style Breakout game from Bitcade's Arcade Series (001). Built with van
 
 ## How to Play
 
-1. **Launch the game** by clicking or pressing the Space bar when in "READY" mode
+1. **Launch the ball** by tapping, clicking, or pressing Space when ready
 2. **Keep the ball alive** — it bounces off walls, the paddle, and bricks
 3. **Break every brick** — each successful hit adds 10 points
 4. **Manage your life** — 3 lives total; hitting the bottom costs one
